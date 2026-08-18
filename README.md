@@ -15,16 +15,59 @@ Foreground body-part or prop extensions are optional. They are used only when th
 
 ## Install for Codex
 
-With GitHub CLI:
+This is a file-based Codex skill and has no npm runtime dependencies. You do not need GitHub CLI to install it.
+
+### Option 1: Git clone (recommended)
+
+Windows PowerShell:
 
 ```powershell
-gh skill install jermaine123123/make-analog-archive-collage --agent codex --scope user
+$skillDestination = Join-Path $env:USERPROFILE '.codex\skills\make-analog-archive-collage'
+git clone https://github.com/jermaine123123/make-analog-archive-collage.git $skillDestination
 ```
 
-Or copy this directory to:
+macOS or Linux:
+
+```bash
+git clone https://github.com/jermaine123123/make-analog-archive-collage.git "$HOME/.codex/skills/make-analog-archive-collage"
+```
+
+### Option 2: Download the ZIP directly
+
+Windows PowerShell:
+
+```powershell
+$skillDestination = Join-Path $env:USERPROFILE '.codex\skills\make-analog-archive-collage'
+$archivePath = Join-Path $env:TEMP 'make-analog-archive-collage-main.zip'
+$extractPath = Join-Path $env:TEMP 'make-analog-archive-collage-main'
+Invoke-WebRequest -Uri 'https://github.com/jermaine123123/make-analog-archive-collage/archive/refs/heads/main.zip' -OutFile $archivePath
+Expand-Archive -LiteralPath $archivePath -DestinationPath $extractPath -Force
+New-Item -ItemType Directory -Path $skillDestination -Force | Out-Null
+Copy-Item -Path (Join-Path $extractPath 'make-analog-archive-collage-main\*') -Destination $skillDestination -Recurse -Force
+```
+
+macOS or Linux:
+
+```bash
+skill_destination="$HOME/.codex/skills/make-analog-archive-collage"
+archive_path="/tmp/make-analog-archive-collage-main.zip"
+extract_path="/tmp/make-analog-archive-collage-main"
+curl -L 'https://github.com/jermaine123123/make-analog-archive-collage/archive/refs/heads/main.zip' -o "$archive_path"
+mkdir -p "$extract_path" "$skill_destination"
+unzip -q -o "$archive_path" -d "$extract_path"
+cp -R "$extract_path/make-analog-archive-collage-main/." "$skill_destination/"
+```
+
+The final installed directory should contain `SKILL.md` directly at its root:
 
 ```text
-%USERPROFILE%\.codex\skills\make-analog-archive-collage
+%USERPROFILE%\.codex\skills\make-analog-archive-collage\SKILL.md
+```
+
+or on macOS/Linux:
+
+```text
+~/.codex/skills/make-analog-archive-collage/SKILL.md
 ```
 
 ## Repository layout
