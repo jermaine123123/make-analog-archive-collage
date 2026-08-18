@@ -1,0 +1,5 @@
+interface:
+  display_name: "模拟档案拼贴生图"
+  short_description: "将人物或旅行照片转成复古档案式撕纸拼贴"
+  default_prompt: "使用 $make-analog-archive-collage 将我提供的照片制作成模拟档案式撕纸拼贴图片。"
+
